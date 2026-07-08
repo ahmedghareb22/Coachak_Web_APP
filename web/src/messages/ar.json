@@ -1,0 +1,661 @@
+{
+  "common": {
+    "appName": "كوتشاك بلس",
+    "loading": "جاري التحميل...",
+    "retry": "إعادة المحاولة",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "back": "رجوع",
+    "confirm": "تأكيد",
+    "close": "إغلاق",
+    "emptyTitle": "لا يوجد محتوى بعد",
+    "emptyDescription": "ابدأ باتخاذ الخطوة التالية لتحقيق أهدافك.",
+    "getStarted": "ابدأ الآن"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "workouts": "التمارين",
+    "exercises": "التمارين الفردية",
+    "aiCoach": "المدرب الذكي",
+    "nutrition": "التغذية",
+    "analytics": "التحليلات",
+    "challenges": "التحديات",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات"
+  },
+  "errors": {
+    "network": "تعذر الاتصال. تحقق من الشبكة وحاول مرة أخرى.",
+    "validation": "يرجى التحقق من المدخلات والمحاولة مرة أخرى.",
+    "session_expired": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    "forbidden": "ليس لديك صلاحية للوصول إلى هذا المحتوى.",
+    "not_found": "لم نتمكن من العثور على ما تبحث عنه.",
+    "rate_limit": "طلبات كثيرة جداً. انتظر قليلاً وحاول مرة أخرى.",
+    "server": "نواجه مشكلة مؤقتة. يرجى المحاولة لاحقاً.",
+    "unknown": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
+    "empty_generic": "لا توجد بيانات بعد. ابدأ بإضافة أول نشاط لك.",
+    "conflict": "يتعارض هذا الإجراء مع جلستك الحالية."
+  },
+  "a11y": {
+    "toggleTheme": "تبديل المظهر",
+    "toggleLanguage": "تبديل اللغة",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "collapseSidebar": "طي الشريط الجانبي",
+    "expandSidebar": "توسيع الشريط الجانبي"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "subtitle": "صفحتك اليومية للتمرين والتغذية والتقدم.",
+    "greeting": {
+      "morning": "صباح الخير، {name}",
+      "afternoon": "مساء الخير، {name}",
+      "evening": "مساء الخير، {name}",
+      "fallbackName": "كوتش"
+    },
+    "quickActions": {
+      "startWorkout": "ابدأ التمرين",
+      "logMeal": "سجّل وجبة",
+      "logWater": "سجّل الماء",
+      "viewPlan": "عرض الخطة",
+      "comingSoon": "هذه الميزة قادمة قريباً."
+    },
+    "notifications": {
+      "open": "فتح الإشعارات",
+      "title": "الإشعارات",
+      "close": "إغلاق",
+      "markRead": "تعيين كمقروء",
+      "markAllRead": "تعيين الكل كمقروء",
+      "unread": "غير مقروء",
+      "emptyDescription": "لا توجد إشعارات بعد. سيخبرك المدرب عندما يحدث شيء مهم."
+    },
+    "widgets": {
+      "calories": {
+        "title": "السعرات",
+        "description": "استهلاك اليوم مقابل الهدف",
+        "emptyTitle": "لم تُسجّل وجبات بعد",
+        "emptyDescription": "سجّل أول وجبة لتتبع السعرات.",
+        "ariaLabel": "تقدم السعرات اليوم"
+      },
+      "protein": {
+        "title": "البروتين",
+        "description": "بروتين اليوم مقابل الهدف",
+        "emptyTitle": "لم يُسجّل بروتين بعد",
+        "emptyDescription": "سجّل وجبات تحتوي بروتين لرؤية التقدم.",
+        "ariaLabel": "تقدم البروتين اليوم"
+      },
+      "workouts": {
+        "title": "تقدم التمارين",
+        "description": "الجلسات المكتملة",
+        "today": "{count} اليوم",
+        "week": "{completed} من {target} أيام هذا الأسبوع",
+        "emptyTitle": "لا توجد تمارين بعد",
+        "emptyDescription": "ابدأ أول تمرين لتتبع تقدمك.",
+        "retry": "إعادة المحاولة"
+      },
+      "recovery": {
+        "title": "الاستشفاء",
+        "description": "أحدث درجة استشفاء",
+        "emptyTitle": "لا توجد بيانات استشفاء بعد",
+        "emptyDescription": "ستظهر درجات الاستشفاء بعد أول تسجيل.",
+        "retry": "إعادة المحاولة",
+        "trend": {
+          "up": "تحسّن",
+          "down": "انخفاض",
+          "flat": "مستقر"
+        }
+      },
+      "weeklyGoal": {
+        "title": "الهدف الأسبوعي",
+        "description": "أيام التمرين المكتملة هذا الأسبوع",
+        "emptyTitle": "لا توجد أيام تمرين بعد",
+        "emptyDescription": "أكمل تمريناً لبدء هدفك الأسبوعي.",
+        "ariaLabel": "تقدم الهدف الأسبوعي للتمرين"
+      },
+      "streak": {
+        "title": "السلسلة",
+        "description": "أيام النشاط المتتالية",
+        "days": "{count, plural, one {يوم واحد} other {# أيام}}",
+        "emptyTitle": "ابدأ سلسلتك اليوم",
+        "emptyDescription": "أكمل تمريناً لبدء سلسلة الأيام النشطة.",
+        "retry": "إعادة المحاولة"
+      },
+      "todaysPlan": {
+        "title": "خطة اليوم",
+        "description": "ما خططه المدرب لك اليوم",
+        "noWorkout": "يوم راحة أو استشفاء",
+        "meals": "{count, plural, one {وجبة واحدة مخططة} other {# وجبات مخططة}}",
+        "hydration": "هدف الترطيب: {ml} مل",
+        "emptyTitle": "الخطة غير جاهزة بعد",
+        "emptyDescription": "المدرب يجهّز خطتك. عد قريباً.",
+        "retry": "إعادة المحاولة"
+      },
+      "aiRecommendation": {
+        "title": "توصية المدرب",
+        "fallbackTitle": "المدرب غير متاح",
+        "fallbackDescription": "تعذر تحميل توصية الآن. باقي بيانات لوحة التحكم متاحة.",
+        "refresh": "تحديث",
+        "comingSoon": "هذا الإجراء قادم قريباً."
+      }
+    }
+  },
+  "toast": {
+    "success": "تم بنجاح!",
+    "error": "حدث خطأ",
+    "warning": "تنبيه",
+    "info": "معلومة"
+  },
+  "showcase": {
+    "title": "{appName} - معرض المكونات",
+    "ai": "ذكاء اصطناعي",
+    "new": "جديد",
+    "pro": "احترافي",
+    "premium": "مميز",
+    "done": "تم",
+    "placeholder": "أدخل قيمة",
+    "tabA": "التبويب أ",
+    "tabB": "التبويب ب"
+  },
+  "auth": {
+    "login": {
+      "title": "تسجيل الدخول",
+      "emailLabel": "البريد الإلكتروني",
+      "passwordLabel": "كلمة المرور",
+      "submit": "تسجيل الدخول",
+      "submitting": "جاري تسجيل الدخول...",
+      "error": "تعذر تسجيل الدخول. تحقق من بياناتك وحاول مرة أخرى.",
+      "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة. جرّب زر الحساب التجريبي إذا كنت تختبر محليًا.",
+      "emailNotVerified": "يرجى تأكيد بريدك الإلكتروني قبل تسجيل الدخول. في بيئة التطوير المحلية، يتم تأكيد الحسابات الجديدة تلقائيًا بعد هذا التحديث.",
+      "networkError": "تعذر الاتصال بواجهة Coachak API. تأكد من تشغيل الخادم على المنفذ 3001 وأعد تشغيل تطبيق الويب.",
+      "forgotPassword": "نسيت كلمة المرور؟",
+      "createAccount": "إنشاء حساب",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "demoHint": "تم تعبئة بيانات الحساب التجريبي المحلي مسبقًا. استخدم هذا الزر إذا ملأ المتصفح بيانات قديمة.",
+      "demoFill": "استخدام الحساب التجريبي",
+      "google": "المتابعة مع Google"
+    },
+    "register": {
+      "title": "إنشاء حسابك",
+      "fullNameLabel": "الاسم الكامل",
+      "emailLabel": "البريد الإلكتروني",
+      "passwordLabel": "كلمة المرور",
+      "submit": "إنشاء الحساب",
+      "submitting": "جاري إنشاء الحساب...",
+      "success": "تم إنشاء الحساب. تحقق من بريدك لتأكيد الحساب.",
+      "successTitle": "أكد بريدك الإلكتروني",
+      "successDescription": "أرسلنا رابط تأكيد. افتحه لتفعيل حسابك.",
+      "goToLogin": "الذهاب لتسجيل الدخول",
+      "error": "تعذر إنشاء الحساب. حاول مرة أخرى.",
+      "haveAccount": "لديك حساب بالفعل؟",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "google": "المتابعة مع Google"
+    },
+    "verifyEmail": {
+      "pendingTitle": "جاري تأكيد بريدك...",
+      "successTitle": "تم تأكيد البريد",
+      "errorTitle": "فشل التأكيد",
+      "errorDescription": "قد يكون الرابط منتهياً أو مستخدماً مسبقاً.",
+      "goToLogin": "الذهاب لتسجيل الدخول"
+    },
+    "forgotPassword": {
+      "title": "إعادة تعيين كلمة المرور",
+      "emailLabel": "البريد الإلكتروني",
+      "submit": "إرسال رابط الاستعادة",
+      "submitting": "جاري الإرسال...",
+      "success": "إذا كان الحساب موجوداً، أرسلنا رابط إعادة التعيين.",
+      "backToLogin": "العودة لتسجيل الدخول"
+    },
+    "resetPassword": {
+      "title": "تعيين كلمة مرور جديدة",
+      "passwordLabel": "كلمة المرور الجديدة",
+      "confirmPasswordLabel": "تأكيد كلمة المرور",
+      "submit": "تحديث كلمة المرور",
+      "submitting": "جاري التحديث...",
+      "goToLogin": "الذهاب لتسجيل الدخول",
+      "invalidToken": "رابط الاستعادة غير صالح أو منتهٍ.",
+      "requestNew": "طلب رابط جديد",
+      "error": "تعذر إعادة تعيين كلمة المرور. حاول مرة أخرى."
+    },
+    "googleCallback": {
+      "loadingTitle": "جاري تسجيل الدخول...",
+      "errorTitle": "فشل تسجيل الدخول عبر Google",
+      "goToLogin": "الذهاب لتسجيل الدخول"
+    }
+  },
+  "onboarding": {
+    "next": "التالي",
+    "finish": "إنهاء",
+    "progressLabel": "تقدم الإعداد",
+    "steps": {
+      "goal": { "title": "ما هدفك الرياضي؟" },
+      "experience": { "title": "ما مستوى خبرتك؟" },
+      "equipment": { "title": "ما المعدات المتوفرة لديك؟" },
+      "workoutDays": { "title": "أي الأيام يمكنك التمرن؟" },
+      "dietary": { "title": "هل لديك تفضيلات غذائية؟" },
+      "allergies": { "title": "هل لديك حساسية؟", "placeholder": "مثال: فول سوداني، ألبان" },
+      "injuries": { "title": "هل لديك إصابات؟", "placeholder": "مثال: ركبة، كتف" }
+    },
+    "options": {
+      "goal": {
+        "muscle_gain": "بناء العضلات",
+        "fat_loss": "حرق الدهون",
+        "endurance": "تحسين التحمل",
+        "general_fitness": "لياقة عامة"
+      },
+      "experience": {
+        "beginner": "مبتدئ",
+        "intermediate": "متوسط",
+        "advanced": "متقدم"
+      },
+      "equipment": {
+        "bodyweight": "وزن الجسم",
+        "dumbbells": "دمبل",
+        "barbell": "بار",
+        "machines": "أجهزة",
+        "bands": "أشرطة مقاومة"
+      },
+      "days": {
+        "sun": "الأحد",
+        "mon": "الإثنين",
+        "tue": "الثلاثاء",
+        "wed": "الأربعاء",
+        "thu": "الخميس",
+        "fri": "الجمعة",
+        "sat": "السبت"
+      },
+      "diet": {
+        "halal": "حلال",
+        "vegetarian": "نباتي",
+        "vegan": "نباتي صرف",
+        "keto": "كيتو",
+        "balanced": "متوازن"
+      }
+    }
+  },
+  "profile": {
+    "title": "ملفك الشخصي",
+    "fullName": "الاسم الكامل",
+    "age": "العمر",
+    "gender": "الجنس",
+    "height": "الطول (سم)",
+    "weight": "الوزن (كغ)",
+    "goal": "الهدف",
+    "activityLevel": "مستوى النشاط",
+    "fitnessLevel": "مستوى اللياقة",
+    "preferredLanguage": "اللغة المفضلة (ar/en)",
+    "save": "حفظ التغييرات",
+    "saved": "تم تحديث الملف بنجاح.",
+    "saveError": "تعذر حفظ الملف. حاول مرة أخرى.",
+    "sessionsTitle": "الجلسات النشطة",
+    "unknownDevice": "جهاز غير معروف",
+    "current": "الحالية",
+    "revoke": "إلغاء",
+    "deleteTitle": "حذف الحساب",
+    "deleteAccount": "حذف حسابي",
+    "deleteConfirmTitle": "حذف حسابك؟",
+    "deleteConfirmDescription": "سيؤدي هذا إلى حذف حسابك وبياناتك الشخصية نهائياً.",
+    "deleteConfirm": "نعم، احذف"
+  },
+  "exercises": {
+    "title": "مكتبة التمارين",
+    "subtitle": "تصفح التمارين، وفلتر حسب مجموعة العضلات، واحفظ المفضلة.",
+    "backToLibrary": "العودة للمكتبة",
+    "favorite": "إضافة للمفضلة",
+    "unfavorite": "إزالة من المفضلة",
+    "equipmentWarning": "يتطلب معدات",
+    "difficulty": {
+      "beginner": "مبتدئ",
+      "intermediate": "متوسط",
+      "advanced": "متقدم"
+    },
+    "category": {
+      "strength": "قوة",
+      "cardio": "كارديو",
+      "flexibility": "مرونة",
+      "other": "أخرى"
+    },
+    "filters": {
+      "search": "بحث",
+      "searchPlaceholder": "ابحث عن تمارين...",
+      "category": "الفئة",
+      "muscleGroup": "مجموعة العضلات",
+      "difficulty": "الصعوبة",
+      "favoritesOnly": "المفضلة فقط",
+      "all": "الكل",
+      "categories": {
+        "strength": "قوة",
+        "cardio": "كارديو",
+        "flexibility": "مرونة",
+        "other": "أخرى"
+      },
+      "muscleGroups": {
+        "chest": "صدر",
+        "back": "ظهر",
+        "legs": "أرجل",
+        "shoulders": "أكتاف",
+        "arms": "ذراعان",
+        "core": "بطن",
+        "full_body": "جسم كامل"
+      },
+      "difficulties": {
+        "beginner": "مبتدئ",
+        "intermediate": "متوسط",
+        "advanced": "متقدم"
+      }
+    },
+    "pagination": {
+      "previous": "السابق",
+      "next": "التالي",
+      "page": "صفحة {page} من {total}"
+    },
+    "detail": {
+      "targetedMuscles": "العضلات المستهدفة",
+      "equipment": "المعدات",
+      "instructions": "التعليمات",
+      "commonMistakes": "أخطاء شائعة",
+      "commonMistakesHint": "تجنبها للتدريب بأمان وفعالية.",
+      "equipmentWarning": "قد لا تتوفر لديك المعدات المطلوبة لهذا التمرين.",
+      "injuryWarning": "قد يؤثر هذا التمرين على منطقة إصابة في ملفك. تدرب بحذر."
+    },
+    "startWorkout": "بدء التدريب",
+    "startVisionAi": "تدريب بالكاميرا",
+    "emptyFavoritesTitle": "لا توجد تمارين مفضلة بعد",
+    "emptyFavoritesDescription": "اضغط على القلب في أي تمرين لحفظه هنا، ثم استخدم فلتر المفضلة فقط."
+  },
+  "workouts": {
+    "title": "التدريبات",
+    "subtitle": "ابدأ جلسة، اتبع خطتك، وتتبع تقدمك.",
+    "nav": {
+      "browseExercises": "تصفح التمارين",
+      "history": "سجل التدريبات",
+      "records": "الأرقام القياسية",
+      "templates": "القوالب",
+      "schedule": "الجدول الأسبوعي"
+    },
+    "start": {
+      "title": "جاهز للتدريب؟",
+      "description": "ابدأ تدريباً جديداً أو استخدم قالب اليوم المجدول.",
+      "button": "بدء التدريب"
+    },
+    "activeSession": {
+      "title": "جلسة قيد التنفيذ",
+      "description": "متابعة {name}",
+      "resume": "متابعة التدريب",
+      "discard": "إلغاء الجلسة",
+      "discarding": "جارٍ الإلغاء…",
+      "dialogTitle": "متابعة التدريب؟",
+      "dialogDescription": "لديك جلسة قيد التنفيذ ({name}). تابعها أو ألغِها لبدء جلسة جديدة.",
+      "conflict": "لديك بالفعل جلسة تدريب نشطة."
+    },
+    "session": {
+      "backToWorkouts": "العودة للتدريبات",
+      "complete": "إنهاء التدريب",
+      "abandon": "إلغاء",
+      "volume": "الحجم الكلي: {kg} كغ",
+      "reps": "التكرارات",
+      "weight": "الوزن (كغ)",
+      "bodyweight": "وزن الجسم",
+      "bodyweightHint": "اترك الوزن 0 لتمارين وزن الجسم.",
+      "logSet": "تسجيل مجموعة",
+      "setNumber": "مجموعة {number}",
+      "setSummary": "{reps} تكرار × {weight} كغ",
+      "setSummaryBodyweight": "{reps} تكرار (وزن الجسم)",
+      "setsCompleted": "{count, plural, one {مجموعة واحدة} other {# مجموعات}} مسجلة",
+      "pendingSetsTitle": "مجموعات بانتظار المزامنة",
+      "pendingSetSummary": "{reps} تكرار × {weight} كغ",
+      "retryPendingSet": "إعادة المحاولة",
+      "dismissPendingSet": "تجاهل",
+      "exerciseUnavailable": "التمرين لم يعد متاحاً — استبدله إذا لزم الأمر.",
+      "unavailableExercisesBanner": "بعض التمارين المخططة غير متاحة. يمكنك الاستمرار في تسجيل المجموعات للتمارين المعروضة.",
+      "noExercises": "لا توجد تمارين في هذه الجلسة بعد. سجّل مجموعة لإضافة تمرين.",
+      "newPrs": "أرقام قياسية جديدة!",
+      "dismissPrs": "إخفاء",
+      "viewHistory": "عرض السجل",
+      "restTimer": {
+        "title": "مؤقت الراحة",
+        "pause": "إيقاف مؤقت",
+        "resume": "استئناف",
+        "skip": "تخطي الراحة",
+        "decrease": "تقليل الراحة ١٥ ثانية",
+        "increase": "زيادة الراحة ١٥ ثانية",
+        "reducedMotionLabel": "راحة"
+      },
+      "summary": {
+        "title": "اكتمل التدريب!",
+        "duration": "المدة",
+        "durationValue": "{minutes} د",
+        "exercises": "التمارين",
+        "sets": "المجموعات",
+        "volume": "الحجم",
+        "volumeValue": "{kg} كغ",
+        "prsAchieved": "{count, plural, one {رقم قياسي واحد} other {# أرقام قياسية}}"
+      }
+    },
+    "history": {
+      "title": "سجل التدريبات",
+      "subtitle": "راجع الجلسات المكتملة وتقدمك مع الوقت.",
+      "back": "العودة للتدريبات",
+      "meta": "{duration} د · {sets} مجموعات · {volume} كغ حجم",
+      "pagination": {
+        "previous": "السابق",
+        "next": "التالي",
+        "page": "صفحة {page} من {total}"
+      },
+      "detail": {
+        "back": "العودة للسجل",
+        "duration": "المدة (د)",
+        "volume": "الحجم (كغ)",
+        "exercises": "التمارين",
+        "sets": "المجموعات",
+        "noSets": "لا توجد مجموعات مسجلة لهذا التمرين."
+      }
+    },
+    "personalRecords": {
+      "title": "الأرقام القياسية",
+      "subtitle": "أفضل أرقامك في الرفع والتكرارات عبر التمارين.",
+      "back": "العودة للتدريبات",
+      "previous": "كان {value}",
+      "metrics": {
+        "max_weight": "أقصى وزن",
+        "max_reps": "أقصى تكرارات",
+        "max_set_volume": "أقصى حجم مجموعة"
+      }
+    },
+    "templates": {
+      "title": "قوالب التدريب",
+      "subtitle": "أنشئ روتينات قابلة لإعادة الاستخدام وابدأ أسرع.",
+      "back": "العودة للتدريبات",
+      "create": "قالب جديد",
+      "updated": "آخر تحديث {date}",
+      "exerciseCount": "{count, plural, one {تمرين واحد} other {# تمارين}}",
+      "startWorkout": "بدء من القالب",
+      "delete": "حذف القالب",
+      "deleted": "تم حذف القالب.",
+      "deleteError": "تعذر حذف القالب.",
+      "created": "تم إنشاء القالب.",
+      "updateSuccess": "تم تحديث القالب.",
+      "saveError": "تعذر حفظ القالب.",
+      "startError": "تعذر بدء التدريب من القالب.",
+      "exerciseList": "التمارين في القالب",
+      "form": {
+        "name": "اسم القالب",
+        "exercises": "التمارين",
+        "addExercise": "إضافة تمرين",
+        "removeExercise": "إزالة تمرين",
+        "exerciseNumber": "تمرين {number}",
+        "exerciseId": "معرف التمرين",
+        "exerciseIdPlaceholder": "الصق معرف التمرين من المكتبة",
+        "defaultSets": "المجموعات الافتراضية",
+        "defaultReps": "التكرارات الافتراضية",
+        "defaultWeight": "الوزن الافتراضي (كغ)",
+        "defaultSetsShort": "{count} مجموعات",
+        "defaultRepsShort": "{count} تكرارات",
+        "defaultWeightShort": "{kg} كغ",
+        "save": "إنشاء القالب",
+        "update": "حفظ التغييرات"
+      }
+    },
+    "schedule": {
+      "title": "الجدول الأسبوعي",
+      "subtitle": "عيّن القوالب لأيام تدريبك.",
+      "back": "العودة للتدريبات",
+      "workoutDay": "يوم تدريب",
+      "restDay": "يوم راحة",
+      "noTemplate": "بدون قالب",
+      "notScheduled": "ليس يوم تدريب في ملفك.",
+      "selectTemplate": "قالب {day}",
+      "saved": "تم تحديث الجدول.",
+      "saveError": "تعذر تحديث الجدول.",
+      "startWorkout": "بدء التدريب",
+      "weekdays": {
+        "sun": "الأحد",
+        "mon": "الإثنين",
+        "tue": "الثلاثاء",
+        "wed": "الأربعاء",
+        "thu": "الخميس",
+        "fri": "الجمعة",
+        "sat": "السبت"
+      }
+    }
+  },
+  "vision": {
+    "title": "الرؤية الذكية",
+    "subtitle": "تدريب بالكاميرا في الوقت الفعلي للتمارين المدعومة.",
+    "historyLink": "سجل الجلسات",
+    "safetyDisclaimer": "الرؤية الذكية مساعدة تدريبية فقط وليست تشخيصاً طبياً.",
+    "camera": {
+      "requesting": "جاري طلب الوصول للكاميرا…",
+      "deniedTitle": "تم رفض الوصول للكاميرا",
+      "deniedDescription": "فعّل الوصول للكاميرا من إعدادات المتصفح لاستخدام الرؤية الذكية.",
+      "unavailableTitle": "الكاميرا غير متاحة",
+      "unavailableDescription": "لا يمكن لهذا الجهاز أو المتصفح استخدام الكاميرا.",
+      "retry": "حاول مجدداً",
+      "fallbackWorkout": "سجّل تدريباً بدون كاميرا"
+    },
+    "controls": {
+      "start": "ابدأ",
+      "pause": "إيقاف مؤقت",
+      "resume": "استئناف",
+      "mute": "كتم الصوت",
+      "unmute": "تشغيل الصوت",
+      "finish": "إنهاء",
+      "cancel": "إلغاء"
+    },
+    "session": {
+      "reps": "التكرارات",
+      "hold": "الثبات",
+      "unsupportedExercise": "هذا التمرين غير مدعوم في الرؤية الذكية بعد.",
+      "backToPicker": "العودة للرؤية الذكية",
+      "modelLoadHint": "تعذر تحميل نموذج الوضعية. أضف pose_landmarker_full.task إلى public/models/.",
+      "switchCamera": "تبديل الكاميرا"
+    },
+    "picker": {
+      "start": "ابدأ بالكاميرا",
+      "modeReps": "عدّ التكرارات",
+      "modeHold": "تتبع الثبات",
+      "comingLaterTitle": "قريباً",
+      "exercises": {
+        "squat": "قرفصاء",
+        "biceps_curl": "ثني ذراع",
+        "push_up": "تمرين ضغط",
+        "deadlift": "رفعة ميتة",
+        "lunge": "اندفاع",
+        "plank": "بلانك",
+        "jumping_jacks": "قفزات جانبية"
+      },
+      "future": {
+        "bench_press": "ضغط صدر",
+        "shoulder_press": "ضغط كتف",
+        "pull_ups": "عقلة",
+        "burpees": "Burpees",
+        "mountain_climbers": "Mountain climbers"
+      }
+    },
+    "summary": {
+      "title": "ملخص الجلسة",
+      "duration": "المدة",
+      "score": "درجة الأداء",
+      "reps": "التكرارات",
+      "hold": "وقت الثبات",
+      "topErrors": "نقاط للتحسين",
+      "incompleteWarning": "قد تكون بعض النتائج غير مكتملة بسبب ثقة التتبع.",
+      "saveError": "تعذر حفظ الجلسة. حاول مجدداً.",
+      "save": "حفظ الجلسة",
+      "restart": "تدريب مجدداً",
+      "exercises": {
+        "squat": "قرفصاء",
+        "biceps_curl": "ثني ذراع",
+        "push_up": "تمرين ضغط",
+        "deadlift": "رفعة ميتة",
+        "lunge": "اندفاع",
+        "plank": "بلانك",
+        "jumping_jacks": "قفزات جانبية"
+      },
+      "cues": {
+        "shallow_depth": "انزل أكثر",
+        "shallow_lunge": "انزل أكثر",
+        "knees_inward": "أبقِ الركبتين للخارج",
+        "rounded_back": "افرد ظهرك",
+        "half_rep": "انزل أكثر",
+        "bent_hips": "حافظ على استقامة الجسم",
+        "hip_too_high": "اخفض الورك",
+        "hip_too_low": "ارفع الورك",
+        "knee_too_forward": "أبقِ الركبة فوق القدم",
+        "torso_lean": "ارفع صدرك",
+        "partial_arm_raise": "ارفع ذراعيك أعلى",
+        "narrow_jump": "اقفز أوسع",
+        "asymmetric": "وازن بين الجانبين",
+        "partial_range": "استخدم مدى حركة كامل",
+        "elbow_drift": "ثبّت المرفق",
+        "using_momentum": "تجنب التأرجح",
+        "hips_rise_fast": "ارفع الورك والصدر معاً",
+        "insufficient_hinge": "انحنِ من الورك",
+        "out_of_frame": "ضع جسمك داخل الإطار",
+        "low_confidence": "حسّن زاوية الكاميرا",
+        "great_form": "أداء ممتاز!"
+      }
+    },
+    "history": {
+      "title": "سجل الرؤية الذكية",
+      "subtitle": "جلسات التدريب بالكاميرا المحفوظة.",
+      "startNew": "جلسة جديدة",
+      "duration": "المدة",
+      "score": "الدرجة",
+      "reps": "التكرارات",
+      "hold": "الثبات",
+      "exercises": {
+        "squat": "قرفصاء",
+        "biceps_curl": "ثني ذراع",
+        "push_up": "تمرين ضغط",
+        "deadlift": "رفعة ميتة",
+        "lunge": "اندفاع",
+        "plank": "بلانك",
+        "jumping_jacks": "قفزات جانبية"
+      }
+    },
+    "cues": {
+      "shallow_depth": "انزل أكثر",
+      "shallow_lunge": "انزل أكثر",
+      "knees_inward": "أبقِ الركبتين للخارج",
+      "rounded_back": "افرد ظهرك",
+      "half_rep": "انزل أكثر",
+      "bent_hips": "حافظ على استقامة الجسم",
+      "hip_too_high": "اخفض الورك",
+      "hip_too_low": "ارفع الورك",
+      "knee_too_forward": "أبقِ الركبة فوق القدم",
+      "torso_lean": "ارفع صدرك",
+      "partial_arm_raise": "ارفع ذراعيك أعلى",
+      "narrow_jump": "اقفز أوسع",
+      "asymmetric": "وازن بين الجانبين",
+      "partial_range": "استخدم مدى حركة كامل",
+      "elbow_drift": "ثبّت المرفق",
+      "using_momentum": "تجنب التأرجح",
+      "hips_rise_fast": "ارفع الورك والصدر معاً",
+      "insufficient_hinge": "انحنِ من الورك",
+      "out_of_frame": "ضع جسمك داخل الإطار",
+      "low_confidence": "حسّن زاوية الكاميرا",
+      "great_form": "أداء ممتاز!"
+    }
+  }
+}

@@ -1,0 +1,390 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String   @id @default(uuid()) @db.Uuid
+  email         String?  @unique
+  fullName      String?  @map("full_name")
+  age           Int?
+  gender        String?
+  heightCm      Int?     @map("height_cm")
+  weightKg      Decimal? @map("weight_kg")
+  goal          String?
+  activityLevel String?  @map("activity_level")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  passwordHash          String?   @map("password_hash")
+  role                  String    @default("user")
+  emailVerified         Boolean   @default(false) @map("email_verified")
+  preferredLanguage     String?   @map("preferred_language")
+  fitnessLevel          String?   @map("fitness_level")
+  experienceLevel       String?   @map("experience_level")
+  equipment             String[]  @default([])
+  workoutDays           String[]  @map("workout_days") @default([])
+  dietaryPreferences    String[]  @map("dietary_preferences") @default([])
+  allergies             String[]  @default([])
+  injuries              String[]  @default([])
+  onboardingCompletedAt DateTime? @map("onboarding_completed_at")
+  updatedAt             DateTime? @updatedAt @map("updated_at")
+
+  workouts             Workout[]
+  nutritionLogs        NutritionLog[]
+  recoveryScores       RecoveryScore[]
+  formAnalysisSessions FormAnalysisSession[]
+  habits               Habit[]
+  aiConversations      AiConversation[]
+  aiMemory             AiMemory[]
+  aiRequestLogs        AiRequestLog[]
+  sessions             Session[]
+  socialIdentities     SocialIdentity[]
+  authTokens           AuthToken[]
+  notifications        Notification[]
+  workoutTemplates     WorkoutTemplate[]
+  weeklyScheduleEntries WeeklyScheduleEntry[]
+  personalRecords      PersonalRecord[]
+  favoriteExercises    FavoriteExercise[]
+
+  @@map("users")
+}
+
+enum WorkoutStatus {
+  in_progress
+  completed
+  abandoned
+}
+
+enum PersonalRecordMetric {
+  max_weight
+  max_reps
+  max_set_volume
+}
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  type      String
+  title     String
+  body      String?
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt], map: "idx_notifications_user_created")
+  @@map("notifications")
+}
+
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @map("user_id") @db.Uuid
+  refreshTokenHash String    @map("refresh_token_hash")
+  userAgent        String?   @map("user_agent")
+  ipAddress        String?   @map("ip_address")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  lastUsedAt       DateTime  @default(now()) @map("last_used_at")
+  expiresAt        DateTime  @map("expires_at")
+  revokedAt        DateTime? @map("revoked_at")
+  replacedById     String?   @map("replaced_by_id") @db.Uuid
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "idx_sessions_user")
+  @@map("sessions")
+}
+
+model SocialIdentity {
+  id                String   @id @default(uuid()) @db.Uuid
+  userId            String   @map("user_id") @db.Uuid
+  provider          String
+  providerAccountId String   @map("provider_account_id")
+  email             String?
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId], map: "uq_social_provider_account")
+  @@index([userId], map: "idx_social_identities_user")
+  @@map("social_identities")
+}
+
+model AuthToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  type       String
+  tokenHash  String    @map("token_hash")
+  expiresAt  DateTime  @map("expires_at")
+  consumedAt DateTime? @map("consumed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type], map: "idx_auth_tokens_user_type")
+  @@map("auth_tokens")
+}
+
+model Workout {
+  id              String        @id @default(uuid()) @db.Uuid
+  userId          String        @map("user_id") @db.Uuid
+  workoutName     String?       @map("workout_name")
+  status          WorkoutStatus @default(in_progress)
+  startedAt       DateTime      @default(now()) @map("started_at")
+  completedAt     DateTime?     @map("completed_at")
+  durationMinutes Int?          @map("duration_minutes")
+  caloriesBurned  Int?          @map("calories_burned")
+  templateId          String?       @map("template_id") @db.Uuid
+  plannedExerciseIds  String[]      @default([]) @map("planned_exercise_ids")
+  createdAt           DateTime      @default(now()) @map("created_at")
+
+  user     User             @relation(fields: [userId], references: [id])
+  template WorkoutTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  sets     WorkoutSet[]
+
+  @@index([userId], map: "idx_workouts_user")
+  @@index([userId, status], map: "idx_workouts_user_status")
+  @@map("workouts")
+}
+
+model Exercise {
+  id               String   @id @default(uuid()) @db.Uuid
+  name             String?
+  nameAr           String?  @map("name_ar")
+  category         String?
+  muscleGroup      String?  @map("muscle_group")
+  targetedMuscles  String[] @default([]) @map("targeted_muscles")
+  difficulty       String?
+  instructions     String?
+  instructionsAr   String?  @map("instructions_ar")
+  commonMistakes   String?  @map("common_mistakes")
+  commonMistakesAr String?  @map("common_mistakes_ar")
+  equipment        String[] @default([])
+  mediaUrl         String?  @map("media_url")
+
+  sets          WorkoutSet[]
+  templateItems WorkoutTemplateItem[]
+  personalRecords PersonalRecord[]
+  favorites             FavoriteExercise[]
+  formAnalysisSessions  FormAnalysisSession[]
+
+  @@map("exercises")
+}
+
+model WorkoutSet {
+  id         String   @id @default(uuid()) @db.Uuid
+  workoutId  String   @map("workout_id") @db.Uuid
+  exerciseId String?  @map("exercise_id") @db.Uuid
+  reps       Int?
+  weight     Decimal?
+  setOrder   Int?     @map("set_order")
+  notes      String?
+
+  workout  Workout   @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  exercise Exercise? @relation(fields: [exerciseId], references: [id])
+
+  @@map("workout_sets")
+}
+
+model WorkoutTemplate {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user            User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items           WorkoutTemplateItem[]
+  workouts        Workout[]
+  scheduleEntries WeeklyScheduleEntry[]
+
+  @@index([userId], map: "idx_workout_templates_user")
+  @@map("workout_templates")
+}
+
+model WorkoutTemplateItem {
+  id            String   @id @default(uuid()) @db.Uuid
+  templateId    String   @map("template_id") @db.Uuid
+  exerciseId    String   @map("exercise_id") @db.Uuid
+  sortOrder     Int      @map("sort_order")
+  defaultSets   Int?     @map("default_sets")
+  defaultReps   Int?     @map("default_reps")
+  defaultWeight Decimal? @map("default_weight")
+
+  template WorkoutTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  exercise Exercise        @relation(fields: [exerciseId], references: [id])
+
+  @@unique([templateId, sortOrder], map: "uq_template_item_order")
+  @@map("workout_template_items")
+}
+
+model WeeklyScheduleEntry {
+  id         String  @id @default(uuid()) @db.Uuid
+  userId     String  @map("user_id") @db.Uuid
+  weekday    String
+  templateId String? @map("template_id") @db.Uuid
+
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  template WorkoutTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, weekday], map: "uq_schedule_user_weekday")
+  @@map("weekly_schedule_entries")
+}
+
+model PersonalRecord {
+  id              String               @id @default(uuid()) @db.Uuid
+  userId          String               @map("user_id") @db.Uuid
+  exerciseId      String               @map("exercise_id") @db.Uuid
+  metric          PersonalRecordMetric
+  value           Decimal
+  achievedAt      DateTime             @map("achieved_at")
+  sourceWorkoutId String?              @map("source_workout_id") @db.Uuid
+  sourceSetId     String?              @map("source_set_id") @db.Uuid
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise Exercise @relation(fields: [exerciseId], references: [id])
+
+  @@unique([userId, exerciseId, metric], map: "uq_pr_user_exercise_metric")
+  @@index([userId], map: "idx_personal_records_user")
+  @@map("personal_records")
+}
+
+model FavoriteExercise {
+  userId     String   @map("user_id") @db.Uuid
+  exerciseId String   @map("exercise_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@id([userId, exerciseId])
+  @@map("favorite_exercises")
+}
+
+model FormAnalysisSession {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @map("user_id") @db.Uuid
+  exerciseType    String?  @map("exercise_type")
+  exerciseId      String?  @map("exercise_id") @db.Uuid
+  trackingMode    String   @default("reps") @map("tracking_mode")
+  score           Decimal?
+  repCount        Int?     @map("rep_count")
+  holdSeconds     Int?     @map("hold_seconds")
+  durationSeconds Int      @default(0) @map("duration_seconds")
+  aborted         Boolean  @default(false)
+  lowConfidence   Boolean  @default(false) @map("low_confidence")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  user     User                @relation(fields: [userId], references: [id])
+  exercise Exercise?           @relation(fields: [exerciseId], references: [id], onDelete: SetNull)
+  errors   FormAnalysisError[]
+
+  @@index([userId], map: "idx_form_analysis_sessions_user")
+  @@index([userId, createdAt], map: "idx_form_analysis_sessions_user_created")
+  @@map("form_analysis_sessions")
+}
+
+model FormAnalysisError {
+  id          String   @id @default(uuid()) @db.Uuid
+  sessionId   String   @map("session_id") @db.Uuid
+  errorCode   String?  @map("error_code")
+  severity    String?
+  occurrences Int      @default(1)
+  detectedAt  DateTime @default(now()) @map("detected_at")
+
+  session FormAnalysisSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@map("form_analysis_errors")
+}
+
+model NutritionLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  foodName  String?  @map("food_name")
+  calories  Decimal?
+  protein   Decimal?
+  carbs     Decimal?
+  fat       Decimal?
+  mealType  String?  @map("meal_type")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId], map: "idx_nutrition_user")
+  @@map("nutrition_logs")
+}
+
+model Habit {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  habitType    String?   @map("habit_type")
+  targetValue  Int?      @map("target_value")
+  currentValue Int?      @map("current_value")
+  date         DateTime? @db.Date
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("habits")
+}
+
+model RecoveryScore {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  score     Decimal?
+  reason    Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId], map: "idx_recovery_user")
+  @@map("recovery_scores")
+}
+
+model AiConversation {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  role      String?
+  message   String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("ai_conversations")
+}
+
+model AiMemory {
+  id        String                       @id @default(uuid()) @db.Uuid
+  userId    String                       @map("user_id") @db.Uuid
+  summary   String?
+  embedding Unsupported("vector(768)")?
+  createdAt DateTime                     @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId], map: "idx_memory_user")
+  @@map("ai_memory")
+}
+
+model AiRequestLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String?  @map("user_id") @db.Uuid
+  requestType   String?  @map("request_type")
+  modelProvider String?  @map("model_provider")
+  modelName     String?  @map("model_name")
+  promptVersion String?  @map("prompt_version")
+  latencyMs     Int?     @map("latency_ms")
+  outcome       String?
+  errorCode     String?  @map("error_code")
+  inputTokens   Int?     @map("input_tokens")
+  outputTokens  Int?     @map("output_tokens")
+  estimatedCost Decimal? @map("estimated_cost")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId], map: "idx_ai_request_logs_user")
+  @@index([requestType], map: "idx_ai_request_logs_type")
+  @@map("ai_request_logs")
+}

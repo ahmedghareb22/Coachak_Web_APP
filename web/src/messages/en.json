@@ -1,0 +1,661 @@
+{
+  "common": {
+    "appName": "Coachak Plus",
+    "loading": "Loading...",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "confirm": "Confirm",
+    "close": "Close",
+    "emptyTitle": "Nothing here yet",
+    "emptyDescription": "Take the next step to reach your fitness goals.",
+    "getStarted": "Get Started"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "workouts": "Workouts",
+    "exercises": "Exercises",
+    "aiCoach": "AI Coach",
+    "nutrition": "Nutrition",
+    "analytics": "Analytics",
+    "challenges": "Challenges",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "errors": {
+    "network": "We couldn't connect. Check your network and try again.",
+    "validation": "Please check your inputs and try again.",
+    "session_expired": "Your session expired. Please sign in again.",
+    "forbidden": "You don't have permission to access this content.",
+    "not_found": "We couldn't find what you're looking for.",
+    "rate_limit": "Too many requests. Wait a moment and try again.",
+    "server": "We're having a temporary issue. Please try again later.",
+    "unknown": "Something unexpected happened. Please try again.",
+    "empty_generic": "No data yet. Start by logging your first activity.",
+    "conflict": "This action conflicts with your current session."
+  },
+  "a11y": {
+    "toggleTheme": "Toggle theme",
+    "toggleLanguage": "Toggle language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Your daily home for training, nutrition, and progress.",
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}",
+      "fallbackName": "Coach"
+    },
+    "quickActions": {
+      "startWorkout": "Start Workout",
+      "logMeal": "Log Meal",
+      "logWater": "Log Water",
+      "viewPlan": "View Plan",
+      "comingSoon": "This feature is coming soon."
+    },
+    "notifications": {
+      "open": "Open notifications",
+      "title": "Notifications",
+      "close": "Close",
+      "markRead": "Mark as read",
+      "markAllRead": "Mark all read",
+      "unread": "Unread",
+      "emptyDescription": "No notifications yet. Coach will let you know when something important happens."
+    },
+    "widgets": {
+      "calories": {
+        "title": "Calories",
+        "description": "Today's intake vs target",
+        "emptyTitle": "No meals logged yet",
+        "emptyDescription": "Log your first meal to track calories.",
+        "ariaLabel": "Calories progress today"
+      },
+      "protein": {
+        "title": "Protein",
+        "description": "Today's protein vs target",
+        "emptyTitle": "No protein logged yet",
+        "emptyDescription": "Log meals with protein to see progress.",
+        "ariaLabel": "Protein progress today"
+      },
+      "workouts": {
+        "title": "Workout Progress",
+        "description": "Completed sessions",
+        "today": "{count} today",
+        "week": "{completed} of {target} days this week",
+        "emptyTitle": "No workouts yet",
+        "emptyDescription": "Start your first workout to track progress.",
+        "retry": "Retry"
+      },
+      "recovery": {
+        "title": "Recovery",
+        "description": "Latest recovery score",
+        "emptyTitle": "No recovery data yet",
+        "emptyDescription": "Recovery scores will appear after your first check-in.",
+        "retry": "Retry",
+        "trend": {
+          "up": "Improving",
+          "down": "Declining",
+          "flat": "Stable"
+        }
+      },
+      "weeklyGoal": {
+        "title": "Weekly Goal",
+        "description": "Training days completed this week",
+        "emptyTitle": "No training days yet",
+        "emptyDescription": "Complete a workout to start your weekly goal.",
+        "ariaLabel": "Weekly training goal progress"
+      },
+      "streak": {
+        "title": "Streak",
+        "description": "Consecutive active days",
+        "days": "{count, plural, one {# day} other {# days}}",
+        "emptyTitle": "Start your streak today",
+        "emptyDescription": "Complete a workout to begin your active-day streak.",
+        "retry": "Retry"
+      },
+      "todaysPlan": {
+        "title": "Today's Plan",
+        "description": "What Coach planned for you today",
+        "noWorkout": "Rest or recovery day",
+        "meals": "{count, plural, one {# meal planned} other {# meals planned}}",
+        "hydration": "Hydration target: {ml} ml",
+        "emptyTitle": "Plan not ready yet",
+        "emptyDescription": "Coach is preparing your plan. Check back shortly.",
+        "retry": "Retry"
+      },
+      "aiRecommendation": {
+        "title": "Coach Recommendation",
+        "fallbackTitle": "Coach is unavailable",
+        "fallbackDescription": "We could not load a recommendation right now. Your other dashboard data is still available.",
+        "refresh": "Refresh",
+        "comingSoon": "This action is coming soon."
+      }
+    }
+  },
+  "toast": {
+    "success": "Success!",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Info"
+  },
+  "showcase": {
+    "title": "{appName} - Showcase",
+    "ai": "AI",
+    "new": "New",
+    "pro": "Pro",
+    "premium": "Premium",
+    "done": "Done",
+    "placeholder": "Enter a value",
+    "tabA": "Tab A",
+    "tabB": "Tab B"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "error": "We couldn't sign you in. Check your details and try again.",
+      "invalidCredentials": "Incorrect email or password. Try the demo account button below if you're testing locally.",
+      "emailNotVerified": "Please verify your email before signing in. In local development, new accounts are verified automatically after this update.",
+      "networkError": "Cannot reach the Coachak API. Make sure the API is running on port 3001 and restart the web app.",
+      "forgotPassword": "Forgot password?",
+      "createAccount": "Create an account",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "demoHint": "Local demo credentials are prefilled. Use this button if your browser autofills old values.",
+      "demoFill": "Use demo account",
+      "google": "Continue with Google"
+    },
+    "register": {
+      "title": "Create your account",
+      "fullNameLabel": "Full name",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "success": "Account created. Check your email to verify.",
+      "successTitle": "Verify your email",
+      "successDescription": "We sent you a verification link. Open it to activate your account.",
+      "goToLogin": "Go to sign in",
+      "error": "We couldn't create your account. Please try again.",
+      "haveAccount": "Already have an account?",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "google": "Continue with Google"
+    },
+    "verifyEmail": {
+      "pendingTitle": "Verifying your email...",
+      "successTitle": "Email verified",
+      "errorTitle": "Verification failed",
+      "errorDescription": "This link may be expired or already used.",
+      "goToLogin": "Go to sign in"
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "emailLabel": "Email",
+      "submit": "Send reset link",
+      "submitting": "Sending...",
+      "success": "If an account exists for that email, we sent a reset link.",
+      "backToLogin": "Back to sign in"
+    },
+    "resetPassword": {
+      "title": "Set a new password",
+      "passwordLabel": "New password",
+      "confirmPasswordLabel": "Confirm password",
+      "submit": "Update password",
+      "submitting": "Updating...",
+      "goToLogin": "Go to sign in",
+      "invalidToken": "This reset link is invalid or expired.",
+      "requestNew": "Request a new link",
+      "error": "We couldn't reset your password. Please try again."
+    },
+    "googleCallback": {
+      "loadingTitle": "Signing you in...",
+      "errorTitle": "Google sign-in failed",
+      "goToLogin": "Go to sign in"
+    }
+  },
+  "onboarding": {
+    "next": "Next",
+    "finish": "Finish",
+    "progressLabel": "Onboarding progress",
+    "steps": {
+      "goal": { "title": "What is your fitness goal?" },
+      "experience": { "title": "What is your experience level?" },
+      "equipment": { "title": "What equipment do you have?" },
+      "workoutDays": { "title": "Which days can you train?" },
+      "dietary": { "title": "Any dietary preferences?" },
+      "allergies": { "title": "Any allergies?", "placeholder": "e.g. peanuts, dairy" },
+      "injuries": { "title": "Any injuries to know about?", "placeholder": "e.g. knee, shoulder" }
+    },
+    "options": {
+      "goal": {
+        "muscle_gain": "Build muscle",
+        "fat_loss": "Lose fat",
+        "endurance": "Improve endurance",
+        "general_fitness": "General fitness"
+      },
+      "experience": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+      },
+      "equipment": {
+        "bodyweight": "Bodyweight",
+        "dumbbells": "Dumbbells",
+        "barbell": "Barbell",
+        "machines": "Machines",
+        "bands": "Resistance bands"
+      },
+      "days": {
+        "sun": "Sunday",
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday"
+      },
+      "diet": {
+        "halal": "Halal",
+        "vegetarian": "Vegetarian",
+        "vegan": "Vegan",
+        "keto": "Keto",
+        "balanced": "Balanced"
+      }
+    }
+  },
+  "profile": {
+    "title": "Your profile",
+    "fullName": "Full name",
+    "age": "Age",
+    "gender": "Gender",
+    "height": "Height (cm)",
+    "weight": "Weight (kg)",
+    "goal": "Goal",
+    "activityLevel": "Activity level",
+    "fitnessLevel": "Fitness level",
+    "preferredLanguage": "Preferred language (ar/en)",
+    "save": "Save changes",
+    "saved": "Profile updated successfully.",
+    "saveError": "We couldn't save your profile. Please try again.",
+    "sessionsTitle": "Active sessions",
+    "unknownDevice": "Unknown device",
+    "current": "current",
+    "revoke": "Revoke",
+    "deleteTitle": "Delete account",
+    "deleteAccount": "Delete my account",
+    "deleteConfirmTitle": "Delete your account?",
+    "deleteConfirmDescription": "This permanently removes your account and personal data.",
+    "deleteConfirm": "Yes, delete"
+  },
+  "exercises": {
+    "title": "Exercise Library",
+    "subtitle": "Browse exercises, filter by muscle group, and save favorites.",
+    "backToLibrary": "Back to library",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "equipmentWarning": "Equipment needed",
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "category": {
+      "strength": "Strength",
+      "cardio": "Cardio",
+      "flexibility": "Flexibility",
+      "other": "Other"
+    },
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Search exercises...",
+      "category": "Category",
+      "muscleGroup": "Muscle group",
+      "difficulty": "Difficulty",
+      "favoritesOnly": "Favorites only",
+      "all": "All",
+      "categories": {
+        "strength": "Strength",
+        "cardio": "Cardio",
+        "flexibility": "Flexibility",
+        "other": "Other"
+      },
+      "muscleGroups": {
+        "chest": "Chest",
+        "back": "Back",
+        "legs": "Legs",
+        "shoulders": "Shoulders",
+        "arms": "Arms",
+        "core": "Core",
+        "full_body": "Full body"
+      },
+      "difficulties": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+      }
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {total}"
+    },
+    "detail": {
+      "targetedMuscles": "Targeted muscles",
+      "equipment": "Equipment",
+      "instructions": "Instructions",
+      "commonMistakes": "Common mistakes",
+      "commonMistakesHint": "Avoid these to stay safe and effective.",
+      "equipmentWarning": "You may not have the required equipment for this exercise.",
+      "injuryWarning": "This exercise may affect an injury area on your profile. Train with caution."
+    },
+    "startWorkout": "Start workout",
+    "startVisionAi": "Train with Vision AI",
+    "emptyFavoritesTitle": "No favorite exercises yet",
+    "emptyFavoritesDescription": "Tap the heart on any exercise to save it here, then filter with Favorites only."
+  },
+  "workouts": {
+    "title": "Workouts",
+    "subtitle": "Start a session, follow your plan, and track progress.",
+    "nav": {
+      "browseExercises": "Browse exercises",
+      "history": "Workout history",
+      "records": "Personal records",
+      "templates": "Templates",
+      "schedule": "Weekly schedule"
+    },
+    "start": {
+      "title": "Ready to train?",
+      "description": "Start a new workout or use today's scheduled template.",
+      "button": "Start workout"
+    },
+    "activeSession": {
+      "title": "Session in progress",
+      "description": "Continue {name}",
+      "resume": "Resume workout",
+      "discard": "Discard session",
+      "discarding": "Discarding…",
+      "dialogTitle": "Resume your workout?",
+      "dialogDescription": "You have an in-progress session ({name}). Resume it or discard to start fresh.",
+      "conflict": "You already have an active workout session."
+    },
+    "session": {
+      "backToWorkouts": "Back to workouts",
+      "complete": "Finish workout",
+      "abandon": "Abandon",
+      "volume": "Total volume: {kg} kg",
+      "reps": "Reps",
+      "weight": "Weight (kg)",
+      "bodyweight": "Bodyweight",
+      "bodyweightHint": "Leave weight at 0 for bodyweight exercises.",
+      "logSet": "Log set",
+      "setNumber": "Set {number}",
+      "setSummary": "{reps} reps × {weight} kg",
+      "setSummaryBodyweight": "{reps} reps (bodyweight)",
+      "setsCompleted": "{count, plural, one {# set logged} other {# sets logged}}",
+      "pendingSetsTitle": "Sets waiting to sync",
+      "pendingSetSummary": "{reps} reps × {weight} kg",
+      "retryPendingSet": "Retry",
+      "dismissPendingSet": "Dismiss",
+      "exerciseUnavailable": "Exercise no longer available — substitute if needed.",
+      "unavailableExercisesBanner": "Some planned exercises are unavailable. You can still log sets for the exercises shown.",
+      "noExercises": "No exercises in this session yet. Log a set to add one.",
+      "newPrs": "New personal records!",
+      "dismissPrs": "Dismiss",
+      "viewHistory": "View history",
+      "restTimer": {
+        "title": "Rest timer",
+        "pause": "Pause",
+        "resume": "Resume",
+        "skip": "Skip rest",
+        "decrease": "Decrease rest by 15 seconds",
+        "increase": "Increase rest by 15 seconds",
+        "reducedMotionLabel": "Rest"
+      },
+      "summary": {
+        "title": "Workout complete!",
+        "duration": "Duration",
+        "durationValue": "{minutes} min",
+        "exercises": "Exercises",
+        "sets": "Sets",
+        "volume": "Volume",
+        "volumeValue": "{kg} kg",
+        "prsAchieved": "{count, plural, one {# personal record} other {# personal records}}"
+      }
+    },
+    "history": {
+      "title": "Workout history",
+      "subtitle": "Review completed sessions and progress over time.",
+      "back": "Back to workouts",
+      "meta": "{duration} min · {sets} sets · {volume} kg volume",
+      "pagination": {
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page} of {total}"
+      },
+      "detail": {
+        "back": "Back to history",
+        "duration": "Duration (min)",
+        "volume": "Volume (kg)",
+        "exercises": "Exercises",
+        "sets": "Sets",
+        "noSets": "No sets logged for this exercise."
+      }
+    },
+    "personalRecords": {
+      "title": "Personal records",
+      "subtitle": "Your best lifts and reps across exercises.",
+      "back": "Back to workouts",
+      "previous": "was {value}",
+      "metrics": {
+        "max_weight": "Max weight",
+        "max_reps": "Max reps",
+        "max_set_volume": "Max set volume"
+      }
+    },
+    "templates": {
+      "title": "Workout templates",
+      "subtitle": "Build reusable routines and start sessions faster.",
+      "back": "Back to workouts",
+      "create": "New template",
+      "updated": "Updated {date}",
+      "exerciseCount": "{count, plural, one {# exercise} other {# exercises}}",
+      "startWorkout": "Start from template",
+      "delete": "Delete template",
+      "deleted": "Template deleted.",
+      "deleteError": "Could not delete template.",
+      "created": "Template created.",
+      "updateSuccess": "Template updated.",
+      "saveError": "Could not save template.",
+      "startError": "Could not start workout from template.",
+      "exerciseList": "Exercises in template",
+      "form": {
+        "name": "Template name",
+        "exercises": "Exercises",
+        "addExercise": "Add exercise",
+        "removeExercise": "Remove exercise",
+        "exerciseNumber": "Exercise {number}",
+        "exerciseId": "Exercise ID",
+        "exerciseIdPlaceholder": "Paste exercise UUID from library",
+        "defaultSets": "Default sets",
+        "defaultReps": "Default reps",
+        "defaultWeight": "Default weight (kg)",
+        "defaultSetsShort": "{count} sets",
+        "defaultRepsShort": "{count} reps",
+        "defaultWeightShort": "{kg} kg",
+        "save": "Create template",
+        "update": "Save changes"
+      }
+    },
+    "schedule": {
+      "title": "Weekly schedule",
+      "subtitle": "Assign templates to your training days.",
+      "back": "Back to workouts",
+      "workoutDay": "Training day",
+      "restDay": "Rest day",
+      "noTemplate": "No template",
+      "notScheduled": "Not a training day in your profile.",
+      "selectTemplate": "Template for {day}",
+      "saved": "Schedule updated.",
+      "saveError": "Could not update schedule.",
+      "startWorkout": "Start workout",
+      "weekdays": {
+        "sun": "Sunday",
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday"
+      }
+    }
+  },
+  "vision": {
+    "title": "Vision AI",
+    "subtitle": "Real-time camera coaching for supported exercises.",
+    "historyLink": "Session history",
+    "safetyDisclaimer": "Vision AI provides coaching assistance only. It is not medical advice or a diagnosis.",
+    "camera": {
+      "requesting": "Requesting camera access…",
+      "deniedTitle": "Camera access denied",
+      "deniedDescription": "Enable camera access in your browser settings to use Vision AI.",
+      "unavailableTitle": "Camera unavailable",
+      "unavailableDescription": "This device or browser cannot access the camera.",
+      "retry": "Try again",
+      "fallbackWorkout": "Log workout without camera"
+    },
+    "controls": {
+      "start": "Start",
+      "pause": "Pause",
+      "resume": "Resume",
+      "mute": "Mute voice",
+      "unmute": "Unmute voice",
+      "finish": "Finish",
+      "cancel": "Cancel"
+    },
+    "session": {
+      "reps": "Reps",
+      "hold": "Hold",
+      "unsupportedExercise": "This exercise is not supported by Vision AI yet.",
+      "backToPicker": "Back to Vision AI",
+      "modelLoadHint": "Pose model could not load. Add pose_landmarker_full.task to public/models/ (see README).",
+      "switchCamera": "Switch camera"
+    },
+    "picker": {
+      "start": "Start with camera",
+      "modeReps": "Rep counting",
+      "modeHold": "Hold tracking",
+      "comingLaterTitle": "Coming later",
+      "exercises": {
+        "squat": "Squat",
+        "biceps_curl": "Biceps curl",
+        "push_up": "Push-up",
+        "deadlift": "Deadlift",
+        "lunge": "Lunge",
+        "plank": "Plank",
+        "jumping_jacks": "Jumping jacks"
+      },
+      "future": {
+        "bench_press": "Bench press",
+        "shoulder_press": "Shoulder press",
+        "pull_ups": "Pull-ups",
+        "burpees": "Burpees",
+        "mountain_climbers": "Mountain climbers"
+      }
+    },
+    "summary": {
+      "title": "Session summary",
+      "duration": "Duration",
+      "score": "Form score",
+      "reps": "Reps",
+      "hold": "Hold time",
+      "topErrors": "Areas to improve",
+      "incompleteWarning": "Some results may be incomplete due to tracking confidence.",
+      "saveError": "Could not save session. Try again.",
+      "save": "Save session",
+      "restart": "Train again",
+      "exercises": {
+        "squat": "Squat",
+        "biceps_curl": "Biceps curl",
+        "push_up": "Push-up",
+        "deadlift": "Deadlift",
+        "lunge": "Lunge",
+        "plank": "Plank",
+        "jumping_jacks": "Jumping jacks"
+      },
+      "cues": {
+        "shallow_depth": "Go lower",
+        "shallow_lunge": "Go lower",
+        "knees_inward": "Keep knees out",
+        "rounded_back": "Straighten your back",
+        "half_rep": "Go lower",
+        "bent_hips": "Keep body straight",
+        "hip_too_high": "Lower your hips",
+        "hip_too_low": "Raise your hips",
+        "knee_too_forward": "Keep knee above foot",
+        "torso_lean": "Keep chest up",
+        "partial_arm_raise": "Raise arms higher",
+        "narrow_jump": "Jump wider",
+        "asymmetric": "Keep both sides balanced",
+        "partial_range": "Use full range of motion",
+        "elbow_drift": "Keep elbow steady",
+        "using_momentum": "Don't swing",
+        "hips_rise_fast": "Hips and chest rise together",
+        "insufficient_hinge": "Hinge at your hips",
+        "out_of_frame": "Move into frame",
+        "low_confidence": "Improve camera framing",
+        "great_form": "Great form!"
+      }
+    },
+    "history": {
+      "title": "Vision AI history",
+      "subtitle": "Your saved camera coaching sessions.",
+      "startNew": "New session",
+      "duration": "Duration",
+      "score": "Score",
+      "reps": "Reps",
+      "hold": "Hold",
+      "exercises": {
+        "squat": "Squat",
+        "biceps_curl": "Biceps curl",
+        "push_up": "Push-up",
+        "deadlift": "Deadlift",
+        "lunge": "Lunge",
+        "plank": "Plank",
+        "jumping_jacks": "Jumping jacks"
+      }
+    },
+    "cues": {
+      "shallow_depth": "Go lower",
+      "shallow_lunge": "Go lower",
+      "knees_inward": "Keep knees out",
+      "rounded_back": "Straighten your back",
+      "half_rep": "Go lower",
+      "bent_hips": "Keep body straight",
+      "hip_too_high": "Lower your hips",
+      "hip_too_low": "Raise your hips",
+      "knee_too_forward": "Keep knee above foot",
+      "torso_lean": "Keep chest up",
+      "partial_arm_raise": "Raise arms higher",
+      "narrow_jump": "Jump wider",
+      "asymmetric": "Keep both sides balanced",
+      "partial_range": "Use full range of motion",
+      "elbow_drift": "Keep elbow steady",
+      "using_momentum": "Don't swing",
+      "hips_rise_fast": "Hips and chest rise together",
+      "insufficient_hinge": "Hinge at your hips",
+      "out_of_frame": "Move into frame",
+      "low_confidence": "Improve camera framing",
+      "great_form": "Great form!"
+    }
+  }
+}
